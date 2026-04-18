@@ -1,0 +1,221 @@
+:root {
+    --pastel-green: #e8f5e9;
+    --pastel-orange: #fff3e0;
+    --accent-orange: #ff9e57;
+    --text-dark: #2d3436;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--pastel-green) 0%, var(--pastel-orange) 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Espaço entre a landing e o card */
+}
+
+/* Glassmorphism Effect */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    padding: 40px;
+}
+
+/* Landing Page Styles */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+}
+
+.btn-login {
+    border: 1px solid #ddd;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Poppins', serif;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+}
+
+/* Container principal do Logo */
+.uaichef-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Espaço entre o ícone e o texto */
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.uaichef-logo:hover {
+    transform: scale(1.03); /* Efeito suave ao passar o mouse */
+}
+
+/* O Ícone (Emoji) */
+.uaichef-logo .icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* O Texto UaiChef */
+.uaichef-logo .text {
+    font-size: 1.6rem;
+    font-weight: 600; /* Peso médio-grosso que você definiu */
+    letter-spacing: -1.2px; /* Letras mais juntinhas, estilo logo tech */
+    display: flex;
+    align-items: baseline;
+}
+
+.uaichef-logo .uai {
+    color: #4a6741; /* O verde pastel escuro */
+}
+
+.uaichef-logo .chef {
+    color: var(--accent-orange); /* O laranja principal */
+}
+
+/* O Selo "IA" (Badge) */
+.uaichef-logo .ai-badge {
+    background: rgba(255, 158, 87, 0.15); /* Laranja bem clarinho */
+    color: var(--accent-orange);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    margin-left: -5px; /* Cola um pouco no Chef */
+    margin-top: -10px; /* Sobe um pouco */
+    border: 1px solid rgba(255, 158, 87, 0.3);
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+
+input[type="text"] {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: none;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    outline: none;
+}
+
+.btn-generate {
+    background: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-generate:hover {
+    transform: scale(1.05);
+}
+
+.features {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Recipe Card Styles */
+.recipe-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.recipe-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: #4a6741;
+    margin-bottom: 10px;
+}
+
+.recipe-meta {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.recipe-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.recipe-image img {
+    width: 100%;
+    border-radius: 20px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.recipe-details h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--accent-orange);
+}
+
+.recipe-details ul, .recipe-details ol {
+    padding-left: 20px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .recipe-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
