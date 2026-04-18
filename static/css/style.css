@@ -1,0 +1,169 @@
+        :root {
+            --pastel-green: #e8f5e9;
+            --pastel-orange: #fff3e0;
+            --accent-orange: #ff9e57;
+            --text-dark: #2d3436;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--pastel-green) 0%, var(--pastel-orange) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { width: 100%; max-width: 1000px; margin: 0 auto; }
+
+        /* HEADER & SEARCH */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Título Principal com peso 600 */
+        h1 { 
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600; 
+            font-size: 2.3rem; 
+            margin-bottom: 20px; 
+            color: #4a6741; 
+            letter-spacing: -0.5px;
+        }
+
+        .search-container { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        
+        input { 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 15px 25px; 
+            border-radius: 50px; 
+            border: none; 
+            outline: none; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            font-family: inherit;
+        }
+
+        .btn-generate { 
+            background: var(--accent-orange); 
+            color: white; 
+            border: none; 
+            padding: 15px 35px; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+
+        .btn-generate:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 158, 87, 0.4); }
+
+        /* GRID DE PRATOS */
+        #receitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .recipe-pattern {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #ffcd94 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .recipe-pattern .icon { font-size: 50px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1)); }
+
+        .recipe-pattern .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .mini-card:nth-child(even) .recipe-pattern {
+            background: linear-gradient(135deg, #4a6741 0%, #a8e6cf 100%);
+        }
+
+        .mini-card-info { padding: 25px; text-align: center; }
+        .mini-card-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; min-height: 50px; color: var(--text-dark); }
+        
+        .btn-ver-mais { 
+            background: #f8f9fa; 
+            border: 1px solid #eee; 
+            padding: 10px 25px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            color: #555; 
+            transition: 0.2s;
+        }
+
+        .btn-ver-mais:hover { background: var(--pastel-green); color: #4a6741; border-color: #4a6741; }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 650px;
+            border-radius: 30px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .close-modal { position: absolute; right: 25px; top: 20px; font-size: 32px; cursor: pointer; color: #bbb; }
+
+        /* Título da Receita no Modal com peso 600 */
+        .modal-body h2 { 
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--accent-orange); 
+            margin-bottom: 10px; 
+            font-size: 1.8rem; 
+        }
+
+        .modal-meta { font-size: 0.85rem; color: #888; margin-bottom: 25px; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; }
+        
+        .modal-section { margin-bottom: 25px; }
+        .modal-section h4 { margin-bottom: 12px; color: #4a6741; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 600; }
+        .modal-section ul, .modal-section ol { padding-left: 20px; font-size: 0.95rem; line-height: 1.7; color: #444; }
+        .modal-section li { margin-bottom: 8px; }
